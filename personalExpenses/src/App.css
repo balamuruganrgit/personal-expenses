@@ -1,0 +1,873 @@
+/* ---------- Animated background ---------- */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: float 14s ease-in-out infinite alternate;
+}
+
+.blob1 {
+  width: 420px;
+  height: 420px;
+  background: #818cf8;
+  top: -120px;
+  left: -100px;
+}
+
+.blob2 {
+  width: 380px;
+  height: 380px;
+  background: #f0abfc;
+  bottom: -120px;
+  right: -80px;
+  animation-delay: -5s;
+}
+
+.blob3 {
+  width: 300px;
+  height: 300px;
+  background: #67e8f9;
+  top: 40%;
+  left: 55%;
+  animation-delay: -9s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(60px, -80px) scale(1.2);
+  }
+}
+
+/* ---------- Page container ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  text-align: center;
+  padding: 20px 12px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  color: #4f46e5;
+}
+
+.header p {
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.header .header-date {
+  font-weight: 600;
+  color: #7c3aed;
+}
+
+/* ---------- Layout: sidebar + main ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 16px;
+}
+
+/* ---------- Cards (frosted glass) ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.1);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #374151;
+}
+
+/* ---------- Salary card ---------- */
+.salary-card {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+}
+
+.salary-month {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.salary-label {
+  margin-top: 14px;
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.salary-amount {
+  font-size: 2.2rem;
+  margin: 2px 0 12px;
+}
+
+.salary-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.salary-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.salary-form button {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.salary-form button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.progress {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+.bar-green {
+  background: #34d399;
+}
+
+.bar-orange {
+  background: #fbbf24;
+}
+
+.bar-red {
+  background: #f87171;
+}
+
+.progress-text {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin: 6px 0 14px;
+}
+
+.salary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+.positive {
+  color: #a7f3d0;
+}
+
+.negative {
+  color: #fecaca;
+}
+
+/* ---------- Form ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.form input {
+  padding: 11px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.form input:focus,
+.filter:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.btn-add {
+  margin-top: 8px;
+  padding: 12px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: #4338ca;
+}
+
+/* ---------- List header + month picker ---------- */
+.list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.list-top .card-title {
+  margin-bottom: 0;
+}
+
+.filter {
+  padding: 8px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+}
+
+.list-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 4px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.btn-clear {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-clear:hover {
+  background: #fecaca;
+}
+
+/* ---------- Expense items ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f9fafb;
+  border-left: 5px solid #6366f1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: transform 0.15s;
+}
+
+.item:hover {
+  transform: translateX(4px);
+}
+
+.item-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.item-month {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.item-day {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.item-year {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.item-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #059669;
+  white-space: nowrap;
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-delete:hover {
+  background: #fecaca;
+}
+
+/* ---------- Empty message ---------- */
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 30px 10px;
+  line-height: 1.8;
+}
+
+/* ---------- Trash (recently deleted) ---------- */
+.trash-card {
+  border: 1.5px dashed #fca5a5;
+}
+
+.trash-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #f3f4f6;
+}
+
+.trash-item h3 {
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.trash-item p {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.btn-restore {
+  background: #d1fae5;
+  color: #047857;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-restore:hover {
+  background: #a7f3d0;
+}
+
+.btn-empty {
+  background: transparent;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-empty:hover {
+  background: #fee2e2;
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 500px) {
+  .header h1 {
+    font-size: 1.7rem;
+  }
+
+  .salary-amount {
+    font-size: 1.9rem;
+  }
+
+  .item {
+    flex-wrap: wrap;
+  }
+
+  .item-info {
+    min-width: 40%;
+  }
+}
+
+/* Stop animation for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
+/* ================= NEW FEATURES ================= */
+
+/* ---------- Dark mode button ---------- */
+.btn-theme {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid #c7d2fe;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* ---------- Category select in the form ---------- */
+.form select {
+  padding: 11px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  background: white;
+}
+
+.form select:focus,
+.search-box:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ---------- Search + category filter ---------- */
+.filters-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+/* ---------- Category chip on each item ---------- */
+.item-category {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Category chart ---------- */
+.chart-row {
+  margin-bottom: 12px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.chart-track {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+/* ---------- Daily tip in salary card ---------- */
+.tip {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ---------- Dark mode ---------- */
+body.dark {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #172554);
+  color: #e5e7eb;
+}
+
+.dark .blob {
+  opacity: 0.3;
+}
+
+.dark .card {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .salary-card {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.dark .card-title {
+  color: #e5e7eb;
+}
+
+.dark .header h1 {
+  color: #a5b4fc;
+}
+
+.dark .header p,
+.dark .list-summary,
+.dark .trash-item p,
+.dark .form label {
+  color: #94a3b8;
+}
+
+.dark .header .header-date {
+  color: #c4b5fd;
+}
+
+.dark .form input,
+.dark .form select,
+.dark .filter,
+.dark .search-box {
+  background: #0f172a;
+  color: #e5e7eb;
+  border-color: #334155;
+}
+
+.dark .item {
+  background: #1e293b;
+}
+
+.dark .item-date {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.dark .item-day {
+  color: #f1f5f9;
+}
+
+.dark .trash-item {
+  border-color: #334155;
+}
+
+.dark .chart-track {
+  background: #334155;
+}
+
+.dark .btn-theme {
+  background: #1e293b;
+  color: #e5e7eb;
+  border-color: #334155;
+}
+
+/* ================= MONTHLY REPORT ================= */
+
+/* ---------- Month-end banner on home page ---------- */
+.month-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1.5px solid #6ee7b7;
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.month-banner button {
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.summary-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-report {
+  background: #e0e7ff;
+  color: #4338ca;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-report:hover {
+  background: #c7d2fe;
+}
+
+/* ---------- Report page ---------- */
+.report-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.btn-back {
+  padding: 10px 18px;
+  border: 1.5px solid #c7d2fe;
+  background: white;
+  color: #4338ca;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-pdf {
+  margin-top: 0;
+  padding: 10px 20px;
+}
+
+.report-hint {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+/* The report is always a white paper sheet (also in dark mode) */
+.report {
+  background: white;
+  color: #111827;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.report-title {
+  font-size: 1.8rem;
+  color: #4f46e5;
+}
+
+.report-sub {
+  color: #6b7280;
+  margin: 4px 0 20px;
+}
+
+.report-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.report-box {
+  background: #f5f3ff;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.report-box span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.report-box b {
+  font-size: 1.3rem;
+}
+
+.report-green {
+  color: #059669;
+}
+
+.report-red {
+  color: #dc2626;
+}
+
+.report-heading {
+  font-size: 1.1rem;
+  margin: 24px 0 12px;
+  color: #374151;
+}
+
+.report-track {
+  background: #e5e7eb;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.report-table th,
+.report-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.report-table th {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.report-table .right {
+  text-align: right;
+}
+
+.report-table tfoot td {
+  font-weight: 700;
+  border-top: 2px solid #4f46e5;
+  border-bottom: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .report {
+    padding: 18px;
+  }
+
+  .report-boxes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-table {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Printing / Save as PDF ---------- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  body.dark {
+    background: white !important;
+  }
+
+  .report {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  /* Keep the colours of the bars and boxes in the PDF */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Do not cut a table row in the middle between two pages */
+  .report-table tr {
+    page-break-inside: avoid;
+  }
+}
+
+/* ---------- Mobile: put the theme button above the title ---------- */
+@media (max-width: 500px) {
+  .btn-theme {
+    position: static;
+    display: block;
+    margin: 0 auto 8px;
+  }
+}
